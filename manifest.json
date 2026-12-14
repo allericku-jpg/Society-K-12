@@ -1,24 +1,24 @@
 {
-  "name": "St. Mary's Model K–12 Academy",
+  "name": "SSPX K–12 Virtual Academy (SMA Model)",
   "short_name": "SMA K-12",
-  "description": "K–12 traditional Catholic homeschooling prototype modeled on St. Mary's Academy (18-week half-year curriculum).",
+  "description": "Cohort-locked K–12 traditional Catholic homeschooling portal modeled on St. Mary's Academy (Quarters 1–2 Prototype).",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6f9",
-  "theme_color": "#0b2c5d",
+  "background_color": "#f7f5f0",
+  "theme_color": "#0c2340",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230c2340'/%3E%3Crect x='10' y='10' width='172' height='172' rx='28' fill='none' stroke='%23b68d40' stroke-width='6'/%3E%3Cpath d='M86 34h20v44h44v20h-44v60H86V98H42V78h44z' fill='%23b68d40'/%3E%3C/svg%3E",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
-      "src": "./icon-512.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230c2340'/%3E%3Crect x='24' y='24' width='464' height='464' rx='76' fill='none' stroke='%23b68d40' stroke-width='14'/%3E%3Cpath d='M230 90h52v116h116v52H282v164h-52V258H114v-52h116z' fill='%23b68d40'/%3E%3C/svg%3E",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]
