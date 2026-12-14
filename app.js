@@ -1,24 +1,24 @@
 (function () {
-  const STORAGE_KEY = "sma_k12_q1q2_state_v2";
+  const STORAGE_KEY = "sma_k12_q1q2_state_v3";
 
   const LITURGICAL_WEEKS = {
-    1: { season: "Late Summer / Q1 Start", feast: "St. Pius X (Sept 3) & Temporal Cycle", antiphon: "Salve Regina" },
-    2: { season: "Time After Pentecost (Q1)", feast: "Nativity of the Blessed Virgin Mary (Sept 8)", antiphon: "Salve Regina" },
-    3: { season: "Time After Pentecost (Q1)", feast: "Exaltation of the Holy Cross (Sept 14) & Ember Days", antiphon: "Salve Regina" },
-    4: { season: "Time After Pentecost (Q1)", feast: "St. Michael the Archangel (Sept 29)", antiphon: "Salve Regina" },
-    5: { season: "Time After Pentecost (Q1)", feast: "Our Lady of the Rosary (Oct 7)", antiphon: "Salve Regina" },
-    6: { season: "Time After Pentecost (Q1)", feast: "St. Teresa of Avila (Oct 15)", antiphon: "Salve Regina" },
-    7: { season: "Time After Pentecost (Q1)", feast: "Christ the King (Last Sunday of October)", antiphon: "Salve Regina" },
-    8: { season: "Time After Pentecost (Q1)", feast: "All Saints' Day (Nov 1) & All Souls' (Nov 2)", antiphon: "Salve Regina" },
-    9: { season: "End of Quarter 1", feast: "Dedication of the Lateran Basilica (Nov 9)", antiphon: "Salve Regina" },
-    10: { season: "Start of Quarter 2", feast: "St. Elizabeth of Hungary (Nov 19)", antiphon: "Salve Regina" },
-    11: { season: "Time After Pentecost (Q2)", feast: "St. Andrew the Apostle (Nov 30)", antiphon: "Salve Regina" },
-    12: { season: "Advent (Q2)", feast: "First Sunday of Advent & St. Francis Xavier (Dec 3)", antiphon: "Alma Redemptoris Mater" },
-    13: { season: "Advent (Q2)", feast: "Immaculate Conception of BVM (Dec 8)", antiphon: "Alma Redemptoris Mater" },
+    1: { season: "Late Summer / Q1 Start", feast: "St. Pius X & Temporal Cycle", antiphon: "Salve Regina" },
+    2: { season: "Time After Pentecost (Q1)", feast: "Nativity of the Blessed Virgin Mary", antiphon: "Salve Regina" },
+    3: { season: "Time After Pentecost (Q1)", feast: "Exaltation of the Holy Cross & Ember Days", antiphon: "Salve Regina" },
+    4: { season: "Time After Pentecost (Q1)", feast: "St. Michael the Archangel", antiphon: "Salve Regina" },
+    5: { season: "Time After Pentecost (Q1)", feast: "Our Lady of the Rosary", antiphon: "Salve Regina" },
+    6: { season: "Time After Pentecost (Q1)", feast: "St. Teresa of Avila", antiphon: "Salve Regina" },
+    7: { season: "Time After Pentecost (Q1)", feast: "Christ the King", antiphon: "Salve Regina" },
+    8: { season: "Time After Pentecost (Q1)", feast: "All Saints' Day & All Souls'", antiphon: "Salve Regina" },
+    9: { season: "End of Quarter 1", feast: "Dedication of the Lateran Basilica", antiphon: "Salve Regina" },
+    10: { season: "Start of Quarter 2", feast: "St. Elizabeth of Hungary", antiphon: "Salve Regina" },
+    11: { season: "Time After Pentecost (Q2)", feast: "St. Andrew the Apostle", antiphon: "Salve Regina" },
+    12: { season: "Advent (Q2)", feast: "First Sunday of Advent & St. Francis Xavier", antiphon: "Alma Redemptoris Mater" },
+    13: { season: "Advent (Q2)", feast: "Immaculate Conception of BVM", antiphon: "Alma Redemptoris Mater" },
     14: { season: "Advent (Q2)", feast: "Gaudete Sunday & Ember Days of Advent", antiphon: "Alma Redemptoris Mater" },
-    15: { season: "Christmas Octave / Q2", feast: "Nativity of Our Lord Jesus Christ (Dec 25)", antiphon: "Alma Redemptoris Mater" },
-    16: { season: "Christmas Tide (Q2)", feast: "Octave Day of Christmas / Holy Name (Jan 1)", antiphon: "Alma Redemptoris Mater" },
-    17: { season: "Epiphany Tide (Q2)", feast: "Epiphany of Our Lord (Jan 6)", antiphon: "Alma Redemptoris Mater" },
+    15: { season: "Christmas Octave / Q2", feast: "Nativity of Our Lord Jesus Christ", antiphon: "Alma Redemptoris Mater" },
+    16: { season: "Christmas Tide (Q2)", feast: "Octave Day of Christmas / Holy Name", antiphon: "Alma Redemptoris Mater" },
+    17: { season: "Epiphany Tide (Q2)", feast: "Epiphany of Our Lord", antiphon: "Alma Redemptoris Mater" },
     18: { season: "Mid-Year / Q2 Exams", feast: "Baptism of Our Lord / Commemoration", antiphon: "Alma Redemptoris Mater" }
   };
 
@@ -251,16 +251,9 @@
       ];
     }
 
-    // Apply Boys vs. Girls State-of-Life Electives in Grades 11 and 12
     if (STATE_OF_LIFE_ELECTIVES[grade]) {
       const genderCourses = STATE_OF_LIFE_ELECTIVES[grade][genderTrack] || [];
-      if (grade === "11") {
-        // In Standard track (or alongside science), append the Boys/Girls elective
-        courses = [...courses, ...structuredClone(genderCourses)];
-      } else if (grade === "12") {
-        // Replace generic final elective slots or append Boys/Girls state-of-life courses
-        courses = [...courses, ...structuredClone(genderCourses)];
-      }
+      courses = [...courses, ...structuredClone(genderCourses)];
     }
 
     return courses.map((c) => ({
@@ -294,6 +287,9 @@
       <div><strong>Student:</strong> ${activeSib ? activeSib.name : "Enrolled Student"} (Gr ${state.grade} ${state.track}${genderBadge}) &bull; <strong>Week ${state.simActiveWeek}/18</strong></div>
     `;
     document.getElementById("activeWeekLabel").textContent = `Week ${state.simActiveWeek} of 18`;
+
+    const railWeek = document.getElementById("railWeekNum");
+    if (railWeek) railWeek.textContent = String(state.simActiveWeek);
   }
 
   function syncTopControls() {
@@ -321,17 +317,20 @@
     syncTopControls();
     renderLiturgicalStrip();
 
-    document.querySelectorAll(".nav-item").forEach((btn) => {
+    document.querySelectorAll(".rail-item").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.page === state.page);
     });
 
-    const roleNames = {
-      student: "Student Desk",
-      parent: "Parent Proctor Desk",
-      teacher: "Teacher Grader Desk",
-      priest: "Priest / Admin Oversight"
+    const shortRoleLabels = {
+      student: "Student",
+      parent: "Parent",
+      teacher: "Teacher",
+      priest: "Priest"
     };
-    document.getElementById("roleDeskNavBtn").textContent = roleNames[state.role] || "Role Desk";
+    const roleDeskLabelEl = document.querySelector("#roleDeskNavBtn .rail-label");
+    if (roleDeskLabelEl) {
+      roleDeskLabelEl.textContent = shortRoleLabels[state.role] || "Desk";
+    }
 
     const courses = getCoursesForGradeAndTrack(state.grade, state.track, state.genderTrack);
     if (!state.selectedCourseId || !courses.some((c) => c.id === state.selectedCourseId)) {
@@ -384,15 +383,15 @@
             <h1 class="page-title">${activeCourse.name} (${activeCourse.code})</h1>
             <div class="page-meta">18-Week Half-Year Syllabus (Quarters 1 &amp; 2) &bull; Modules due at the end of each week</div>
           </div>
-          <label class="inline-select" style="color:var(--text);">
-            <span>Class:</span>
+          <label class="control-chip">
+            <span>Class</span>
             <select id="moduleCourseSelect">
               ${courses.map((c) => `<option value="${c.id}" ${c.id === activeCourse.id ? "selected" : ""}>${c.name}</option>`).join("")}
             </select>
           </label>
         </div>
 
-        <div class="lesson-panel" style="margin-top:0;margin-bottom:1.25rem;border-top:3px solid var(--gold);">
+        <div class="lesson-panel" style="margin-bottom:1.25rem;border-top:3px solid var(--gold);">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
             <h2 style="font-size:1.1rem;color:var(--navy);">${currentMod.title}</h2>
             <span class="badge ${isLocked ? "badge-locked" : "badge-open"}">${currentMod.dueLabel}</span>
@@ -409,7 +408,7 @@
           </p>
 
           ${isLocked
-            ? `<p style="color:var(--warn);font-weight:600;font-size:0.88rem;">This module is cohort-locked until Week ${currentMod.week}. Adjust "Demo Simulated Week" in the sidebar to preview later weeks.</p>`
+            ? `<p style="color:var(--burgundy);font-weight:600;font-size:0.88rem;">This module is cohort-locked until Week ${currentMod.week}. Adjust "Demo Week" in the top bar to preview later weeks.</p>`
             : `<button class="btn btn-primary" id="toggleCompleteBtn" data-mod-key="${currentMod.key}">
                 ${currentMod.completed ? "Mark Module Incomplete" : "Mark End-of-Week Module Complete"}
               </button>`
@@ -421,7 +420,7 @@
             const locked = m.week > state.simActiveWeek;
             const isSelected = m.week === currentMod.week;
             return `
-              <div class="module-row ${locked ? "locked" : ""}" style="${isSelected ? "border-color:var(--navy);border-width:2px;" : ""}">
+              <div class="module-row ${locked ? "locked" : ""}" style="${isSelected ? "border-color:var(--burgundy);border-width:2px;" : ""}">
                 <div>
                   <div style="font-weight:700;color:var(--navy);">${m.title}</div>
                   <div style="font-size:0.82rem;color:var(--muted);">${m.dueLabel}</div>
@@ -581,10 +580,10 @@
         main.innerHTML = `
           <div class="page-header">
             <h1 class="page-title">Student Study Summary — Week ${state.simActiveWeek}</h1>
-            <div class="page-meta">Switch Role in the top bar to test Parent Proctor, Teacher Grader, or Priest / Admin views.</div>
+            <div class="page-meta">Switch Role in the top bar to test Parent, Teacher, or Priest views.</div>
           </div>
-          <div class="card">
-            <p>Active Profile: <strong>${activeSib ? activeSib.name : "Student"}</strong> &mdash; <strong>Grade ${state.grade} (${state.track} / ${state.genderTrack})</strong>. Open <strong>My Classes</strong> to select a course and work through its weekly modules.</p>
+          <div class="lesson-panel">
+            <p>Active Profile: <strong>${activeSib ? activeSib.name : "Student"}</strong> &mdash; <strong>Grade ${state.grade} (${state.track} / ${state.genderTrack})</strong>. Open <strong>Classes</strong> in the left rail to pick a subject and work through its weekly modules.</p>
           </div>
         `;
       }
@@ -731,7 +730,7 @@
       renderPage();
     });
 
-    document.querySelectorAll(".nav-item").forEach((btn) => {
+    document.querySelectorAll(".rail-item").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.page = btn.dataset.page;
         document.getElementById("sidebarNav").classList.remove("open");
