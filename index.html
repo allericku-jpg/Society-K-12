@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b2c5d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SMA K-12" />
+  <title>SSPX K–12 Academy Portal (Quarters 1–2 Prototype)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="portal-shell">
+    <!-- Top Academic Header -->
+    <header class="topbar">
+      <div class="brand-block">
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Toggle navigation">&#9776;</button>
+        <div>
+          <div class="brand-title">SSPX K–12 Homeschool Academy</div>
+          <div class="brand-subtitle">St. Mary's Academy Curriculum Model &bull; 18-Week Half-Year Pilot</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="inline-select">
+          <span>Grade:</span>
+          <select id="gradeSelect"></select>
+        </label>
+        <label class="inline-select">
+          <span>Track:</span>
+          <select id="trackSelect">
+            <option value="Standard">Standard</option>
+            <option value="Honors">Honors</option>
+          </select>
+        </label>
+        <label class="inline-select">
+          <span>Role:</span>
+          <select id="roleSelect">
+            <option value="student">Student</option>
+            <option value="parent">Parent Proctor</option>
+            <option value="teacher">Teacher Grader</option>
+            <option value="priest">Priest / Admin</option>
+          </select>
+        </label>
+        <button id="installAppBtn" class="btn btn-accent hidden">Install App</button>
+      </div>
+    </header>
+
+    <!-- 1962 Liturgical & Cohort Pacing Strip -->
+    <div id="liturgicalStrip" class="liturgical-strip"></div>
+
+    <div class="workspace">
+      <!-- Left Portal Sidebar -->
+      <aside id="sidebarNav" class="sidebar">
+        <div class="nav-section-label">Academic Portal</div>
+        <button class="nav-item active" data-page="courses">My Classes</button>
+        <button class="nav-item" data-page="modules">Weekly Modules</button>
+        <button class="nav-item" data-page="grades">Grades &amp; Transcript</button>
+        <button class="nav-item" data-page="role-desk" id="roleDeskNavBtn">Proctor / Faculty Desk</button>
+
+        <div class="nav-section-label">Cohort Window (Q1–Q2)</div>
+        <div class="cohort-box">
+          <div><strong>Active Week:</strong> <span id="activeWeekLabel">Week 4 of 18</span></div>
+          <div><strong>Pacing Mode:</strong> Cohort-Locked</div>
+          <label class="inline-select stacked">
+            <span>Demo Simulated Week:</span>
+            <select id="simWeekSelect"></select>
+          </label>
+        </div>
+      </aside>
+
+      <!-- Main Dynamic Content Area -->
+      <main id="mainContent" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- Optional data hooks for Part 2 (K-8) and Part 3 (Grades 9-12 & Demo Records) -->
+  <script src="./data_k8.js" onerror="window.__MISSING_K8__=true"></script>
+  <script src="./data_hs_and_demo.js" onerror="window.__MISSING_HS__=true"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
