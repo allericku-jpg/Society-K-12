@@ -7,13 +7,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SMA K-12" />
-  <title>SSPX K–12 Student Portal — St. Mary's Academy Model</title>
+  <title>SSPX K–12 Virtual Academy — St. Mary's Academy Curriculum Model</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="devry-shell">
-    <!-- Left Icon Rail (DeVry / Canvas Student Portal Style) -->
+    <!-- Left Icon Rail (DeVry Student Portal Layout + Traditional Palette) -->
     <nav id="sidebarNav" class="icon-rail" aria-label="Primary Portal Navigation">
       <div class="rail-crest" title="Instaurare Omnia in Christo">
         <span class="crest-cross">&#10013;</span>
@@ -25,7 +25,7 @@
         <span class="rail-label">Classes</span>
       </button>
 
-      <button class="rail-item" data-page="modules" title="Weekly Course Modules">
+      <button class="rail-item" data-page="modules" title="Weekly & Daily Modules">
         <span class="rail-icon">&#9776;</span>
         <span class="rail-label">Modules</span>
       </button>
@@ -35,14 +35,14 @@
         <span class="rail-label">Grades</span>
       </button>
 
-      <button class="rail-item" data-page="role-desk" id="roleDeskNavBtn" title="Role & Proctor Desk">
+      <button class="rail-item" data-page="role-desk" id="roleDeskNavBtn" title="Role & Oversight Desk">
         <span class="rail-icon">&#9878;</span>
-        <span class="rail-label">Desk</span>
+        <span class="rail-label">Student</span>
       </button>
 
       <div class="rail-spacer"></div>
 
-      <div class="rail-week-pill" title="Simulated Cohort Week">
+      <div class="rail-week-pill" title="Active Cohort Week">
         <span>WK</span>
         <strong id="railWeekNum">4</strong>
       </div>
@@ -55,7 +55,7 @@
         <div class="header-left">
           <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
           <div>
-            <div class="portal-kicker">SOCIETY OF SAINT PIUS X &bull; K–12 VIRTUAL ACADEMY PROTOTYPE</div>
+            <div class="portal-kicker">SOCIETY OF SAINT PIUS X &bull; GLOBAL K–12 VIRTUAL ACADEMY PROTOTYPE</div>
             <div class="portal-heading">Student Academic Portal <span class="term-pill">Quarters 1 &amp; 2 (18 Weeks)</span></div>
           </div>
         </div>
@@ -82,6 +82,14 @@
             </select>
           </label>
 
+          <label class="control-chip" title="Swap U.S. History/Civics for International SSPX District Regions">
+            <span>Region</span>
+            <select id="regionSelect">
+              <option value="US">U.S. (SMA Core)</option>
+              <option value="INTL">International / Commonwealth</option>
+            </select>
+          </label>
+
           <label class="control-chip">
             <span>Role</span>
             <select id="roleSelect">
@@ -93,7 +101,7 @@
           </label>
 
           <label class="control-chip">
-            <span>Demo Week</span>
+            <span>Cohort Week</span>
             <select id="simWeekSelect"></select>
           </label>
 
@@ -104,7 +112,7 @@
       <!-- 1962 Traditional Roman Liturgical Banner -->
       <div id="liturgicalStrip" class="liturgical-banner"></div>
 
-      <!-- DeVry-Style Two-Column Workspace: Main Canvas + Right "To Do / Coming Up" Rail -->
+      <!-- DeVry-Style Two-Column Workspace -->
       <div class="portal-grid">
         <main id="mainContent" class="main-canvas"></main>
 
@@ -114,37 +122,22 @@
               <span>End-of-Week To Do</span>
               <span class="widget-tag" id="activeWeekLabel">Week 4 of 18</span>
             </div>
-            <ul class="todo-list" id="weeklyTodoList">
-              <li>
-                <span class="todo-dot burgundy"></span>
-                <div>
-                  <strong>Religion &amp; Catechism Check</strong>
-                  <small>Due Friday, 5:00 PM &bull; Douay-Rheims &amp; Q&amp;A</small>
-                </div>
-              </li>
-              <li>
-                <span class="todo-dot navy"></span>
-                <div>
-                  <strong>Humanities / Language Module</strong>
-                  <small>Due Friday, 5:00 PM &bull; Reading &amp; Composition</small>
-                </div>
-              </li>
-              <li>
-                <span class="todo-dot gold"></span>
-                <div>
-                  <strong>Mathematics Mastery Set</strong>
-                  <small>Due Friday, 5:00 PM &bull; Show All Steps</small>
-                </div>
-              </li>
-            </ul>
+            <ul class="todo-list" id="weeklyTodoList"></ul>
           </div>
 
           <div class="rail-widget">
             <div class="widget-header">
-              <span>Cohort &amp; Pacing Rules</span>
+              <span>Half-Year Live Standing</span>
+            </div>
+            <div id="sidebarGpaBox" style="font-size:0.84rem;"></div>
+          </div>
+
+          <div class="rail-widget">
+            <div class="widget-header">
+              <span>Non-Self-Paced Cohort Rule</span>
             </div>
             <p class="widget-note">
-              <strong>Non-Self-Paced Academy:</strong> Modules unlock week-by-week in lockstep with the 36-week St. Mary's Academy calendar. Future weeks remain locked until their scheduled Monday release.
+              <strong>Calendar-Locked Academy:</strong> Lessons unlock Monday morning and assessments close Friday at 5:00 PM in lockstep with St. Mary's Academy's 36-week calendar.
             </p>
           </div>
         </aside>
@@ -152,9 +145,6 @@
     </div>
   </div>
 
-  <!-- K-8 and Grades 9-12 18-Week Datasets -->
-  <script src="./data_k8.js" onerror="window.__MISSING_K8__=true"></script>
-  <script src="./data_hs_and_demo.js" onerror="window.__MISSING_HS__=true"></script>
   <script src="./app.js"></script>
 </body>
 </html>
