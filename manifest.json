@@ -1,0 +1,25 @@
+{
+  "name": "St. Mary's Model K–12 Academy",
+  "short_name": "SMA K-12",
+  "description": "K–12 traditional Catholic homeschooling prototype modeled on St. Mary's Academy (18-week half-year curriculum).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0b2c5d",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
