@@ -1,11 +1,9 @@
-const CACHE_NAME = "sma-k12-prototype-v2";
+const CACHE_NAME = "sma-k12-complete-v1";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
-  "./data_k8.js",
-  "./data_hs_and_demo.js",
   "./manifest.json"
 ];
 
